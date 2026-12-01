@@ -150,6 +150,75 @@ PYTHONPATH=backend python -m unittest backend/tests/test_suite.py
 
 ---
 
+---
+
+## 🎭 Playwright Automation Testing Framework
+
+A Playwright + Pytest automation framework was developed to validate critical end-to-end user workflows of the LuxeStay AI platform using the Page Object Model (POM) design pattern.
+
+### Automated Test Coverage
+
+- User Authentication
+  - Valid Login
+  - Empty Username Validation
+  - Empty Password Validation
+  - Access Control Validation
+
+- Hotel Search & Navigation
+  - Search Hotels by City
+  - Hotel Details Navigation
+  - Booking Page Navigation
+
+- Booking Workflows
+  - Room Selection
+  - Booking Creation
+  - Booking Confirmation
+  - Booking History Validation
+
+### Testing Types Implemented
+
+- Smoke Testing
+- Functional Testing
+- Regression Testing
+- End-to-End UI Testing
+
+### Framework Features
+
+- Playwright + Pytest Integration
+- Page Object Model (POM)
+- Reusable Fixtures
+- Automated HTML Test Reports
+- Screenshot Capture on Failure
+- Assertion-Based Validation
+- Cross-Browser Execution Support
+
+### Test Execution
+
+```powershell
+pytest playwright_tests/tests --html=playwright_tests/reports/test_report.html --self-contained-html
+```
+
+### Automation Framework Structure
+
+```text
+playwright_tests/
+├── pages/
+├── tests/
+├── utils/
+├── reports/
+└── screenshots/
+```
+
+### Sample Business Flows Validated
+
+- Customer Login
+- Hotel Search
+- Hotel Selection
+- Booking Workflow
+- Booking Confirmation
+- Access Control Checks
+
+
 ## 📐 System Architecture
 
 ```mermaid
