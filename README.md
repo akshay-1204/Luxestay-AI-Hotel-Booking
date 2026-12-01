@@ -152,4 +152,38 @@ PYTHONPATH=backend python -m unittest backend/tests/test_suite.py
 
 ## 📐 System Architecture
 
-See [docs/architecture.md](docs/architecture.md) for the full Mermaid architecture diagram and layer breakdown.
+```mermaid
+flowchart TD
+    User[Customer / Hotel Owner / Admin] --> UI[Streamlit Multi-Page UI]
+    UI -->|JWT Bearer REST| API[FastAPI Routers & RBAC]
+    API --> Services[Business Services & Razorpay]
+    API --> Workflow[LangGraph HITL Workflow]
+    API --> Agents[Hotel Concierge & Read-Only SQL Agent]
+    Agents --> LLM[NVIDIA NIM LLM & Embeddings]
+    Agents --> Tools[Search / Availability / Quote / RAG Tools]
+    Services --> DB[(PostgreSQL + SQLAlchemy 2.0)]
+    Tools --> DB
+```
+
+See [docs/architecture.md](docs/architecture.md) for the detailed component breakdown.
+
+---
+
+## 👥 User Roles & Workflows
+
+- **Customer:** Browse & filter hotels, view room categories, calculate instant quotes with 20% advance breakdown, pay advance via Razorpay checkout, track/cancel bookings, and chat with the multi-turn AI Hotel Assistant.
+- **Hotel Owner:** Register properties, configure room categories/pricing/inventory, upload policy documents for RAG indexing, and manage property bookings.
+- **Admin:** Approve or reject pending hotel listings, monitor all platform users, bookings, and payments, and query database analytics via the SQL Analyst agent.
+
+---
+
+## 📡 Core API Endpoints
+
+| Domain | Endpoints | Description |
+| :--- | :--- | :--- |
+| **Auth** | `POST /auth/register/customer`, `POST /auth/register/hotel-owner`, `POST /auth/login`, `GET /auth/me` | JWT authentication & user registration |
+| **Hotels & Rooms** | `GET /hotels`, `POST /hotels`, `GET /hotels/{id}/rooms`, `GET /rooms/{id}/availability` | Property search, management & availability |
+| **Bookings** | `POST /bookings/quote`, `POST /bookings`, `GET /bookings/my`, `POST /bookings/{id}/cancel` | Quote breakdown (20% advance) & reservations |
+| **Payments** | `POST /payments/create-order`, `POST /payments/verify`, `POST /payments/webhook` | Razorpay order creation & HMAC SHA-256 verification |
+| **AI & Workflows** | `POST /hotel-agent`, `POST /assistant`, `POST /approvals/{thread_id}`, `POST /sql-agent` | Multi-turn concierge, LangGraph HITL & SQL analyst |
+| **Documents & Admin** | `POST /documents/upload`, `GET /admin/users`, `POST /admin/hotels/{id}/approve` | RAG policy ingestion & admin governance |
